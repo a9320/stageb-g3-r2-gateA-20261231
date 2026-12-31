@@ -1,0 +1,11 @@
+== Gate A: main proxy running-state check (§2.2 ②) ==
+2026-12-31T22:46:24+08:00
+pid=813
+cmdline=python3 /root/g3/g3_allowlist_proxy.py --port 18080 --allow cdn.alpinelinux.org --log /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r2-20261231/00-precheck/proxy-v11/V1-proxy.log 
+starttime=38826
+-- ss -lntup 18080 --
+tcp   LISTEN 0      5           127.0.0.1:18080      0.0.0.0:*    users:(("python3",pid=813,fd=3))         
+-- all listening (for reference; expect only 127.0.0.1:18080 from proxy) --
+tcp   LISTEN 0      5           127.0.0.1:18080      0.0.0.0:*    users:(("python3",pid=813,fd=3))         
+-- proxy log head --
+{"ts": "2026-12-31T22:46:23.979694+08:00", "event": "proxy_start", "port": 18080, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 600.0}
