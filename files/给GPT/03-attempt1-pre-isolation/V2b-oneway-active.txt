@@ -1,0 +1,8 @@
+== Gate A V2b: one-way active > idle threshold NOT cut (port 18082, idle=5s) ==
+ts=2026-12-31T22:44:16+0800
+result={"curl_rc": 0, "metrics": "http=200 size=2513528 time=25.721819", "content_length": "2513528", "size": 2513528, "size_eq_cl": true, "normal_eof": true, "idle_timeout_close": false, "time_gt_5": true}
+-- proxy log --
+{"ts": "2026-12-31T22:43:49.984846+08:00", "event": "proxy_start", "port": 18082, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 5.0}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:43:50.072031+08:00"}
+{"event": "normal_eof", "target": "cdn.alpinelinux.org:443", "idle_timeout": 5.0, "duration_s": 26.01, "bytes_client_to_upstream": 818, "bytes_upstream_to_client": 2525061, "ts": "2026-12-31T22:44:16.084710+08:00"}
+
