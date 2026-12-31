@@ -1,0 +1,22 @@
+== Gate A V5: listen & no direct bypass ==
+2026-12-31T22:44:52+08:00
+-- ss -lntup (18080/18081/18082) --
+tcp   LISTEN 0      5           127.0.0.1:18080      0.0.0.0:*    users:(("python3",pid=456,fd=3))         
+-- ip rule show --
+0:	from all lookup local
+32766:	from all lookup main
+32767:	from all lookup default
+-- ip route show --
+default via 172.18.16.1 dev eth0 proto kernel 
+172.18.16.0/20 dev eth0 proto kernel scope link src 172.18.16.100 
+-- ip route show table 100 --
+Error: ipv4: FIB table does not exist.
+Dump terminated
+-- ip -6 route show --
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+-- rp_filter all/eth0 --
+0
+0
+-- direct bypass attempt (no proxy env, --noproxy '*'; expect fail) --
+direct_http=200direct_curl_rc=0
+== V5 done ==
