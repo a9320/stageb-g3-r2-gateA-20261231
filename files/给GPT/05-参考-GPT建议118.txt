@@ -1,0 +1,57 @@
+
+你这次指出的是对的。我上一轮把两份不同文件中的命令行混淆了，GPT建议117 第④步的阻断判断是错误的。 抱歉，这属于我的证据读取和交叉比对失误。
+我重新读取了仓库中的两份原始文件：
+04-pid3404-identity.txt：PID 3404 的 --log、--state 均指向旧 EV g3-20261231/08-budget/。
+02-budget-monitor-start.txt：PID 18552 的 --log、--state 指向新 EV g3-r2-20261231/08-budget/。
+两份文件的进程 ID、用途和路径对应关系清楚。第④步原始命令行与授权文本一致，ALL_PASS=True 有原始字段支持。你提供的交叉核对说明也与我重新读取到的原文一致。
+撤销 GPT建议117 对第④步的 BLOCKED 裁定。
+最终裁定
+GATE 0 — PASS
+我重新核对了七步证据，并将第④步与授权文本逐字段比对。现作如下正式裁定：
+步骤
+最终结果
+核验依据
+① 新 EV 预算目录
+PASS
+新目录创建，0 个文件，无旧样本
+② 新 run 预算监控
+PASS
+PID 18552；新 EV 路径；首样本新鲜度记录为 4.96s，满足 ≤10s
+③ keepalive 识别
+PASS
+PID 395；纯 sleep 14400；确认不会自动重启 Docker；未终止
+④ 旧预算监控收尾
+PASS
+PID 3404 身份字段全部匹配；命令行指向旧 EV；启动时间与旧记录一致；停止后 GONE
+⑤ Engine 收尾
+PASS
+stop、inactive、mask、masked、drop-in 精确匹配后删除、daemon-reload、G1 基线 MATCH
+⑥ 环境归一化
+PASS
+代理停止态、目录状态、网络隔离规则、路由、IPv6、rp_filter、脚本 SHA 均有记录
+⑦ 证据封存
+PASS
+9 项 MANIFEST；证据文件与清单对应
+第④步：原始证据交叉验证
+这次不仅重新读取了文件内容，也核对了 GitHub 仓库 tree：
+文件大小：1,123 B
+SHA-256：480beb6d…baad0d，与 MANIFEST 一致
+Git blob：62a14213…e5fe93，与仓库 tree 中该文件的 blob 一致
+g3-r2-20261231 在该文件中出现 0 次
+g3-20261231 出现 2 次，分别对应 --log 和 --state
+两份监控文件的区分也已确认：PID 3404 对应旧 EV，PID 18552 对应新 EV。第④步符合 v1.1.8 FINAL 的身份核验要求。
+关于 docker0 遗留路由
+172.17.0.0/16 dev docker0 ... linkdown 没有 default route。它不影响本次要求的 main 无默认路由检查，不构成 Gate 0 阻断项。
+另有一个证据表述边界：06-env-normalize.txt 明确记录的是 WSL 侧 18080/18081/18082 无监听；摘要写了“WSL+Windows”。我不会把原始证据没有展示的 Windows 检查输出当成已独立核验的事实。不过，按当前已授权文本列出的 Gate 0 检查项，这不改变本次 PASS 裁定。
+下一步：Gate A
+Gate 0 已通过。下一步可以准备申请 Gate A，但尚未获得 Gate A 执行授权。
+仍按原定顺序：
+用户单独明确授权 Gate A。
+才能部署 G3 专用代理 v1.1.3。
+执行代理预检 V0–V8，包含 V7 收尾。
+提交 Gate A 证据，由我复核。
+Gate A 通过后，再单独申请 Gate B。
+Gate 0 的授权不会自动延伸到 Gate A。我没有启动代理，也没有执行任何 V0–V8 测试。
+最后，关于 GPT建议117：上一版的第④步阻断结论应整体撤销，不能继续沿用。我尝试写回仓库时，GitHub 接口仍返回 403，因此尚未成功更新 GPT建议/GPT建议117.txt。
+这次就以原始证据为准，正式签发：GATE 0 — PASS。 🌱
+
