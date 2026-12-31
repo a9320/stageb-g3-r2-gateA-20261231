@@ -1,0 +1,33 @@
+== Gate A V7: stop 18080 main proxy & ensure 18080/18081/18082 no listener (proxy stop-state check §2.2 ③) ==
+2026-12-31T22:49:09+08:00
+main_proxy_pid=813
+main_proxy_alive_after=no
+-- any g3_allowlist_proxy processes? --
+none
+-- ss -lntup 18080/18081/18082 (WSL) --
+no_listener_18080_18081_18082_in_wsl
+-- proxy logs tail --
+== V1-proxy.log ==
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:46:25.118127+08:00"}
+{"event": "normal_eof", "target": "cdn.alpinelinux.org:443", "idle_timeout": 600.0, "duration_s": 98.037, "bytes_client_to_upstream": 818, "bytes_upstream_to_client": 2525115, "ts": "2026-12-31T22:48:03.158267+08:00"}
+== V2a-proxy.log ==
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:48:08.889823+08:00"}
+{"event": "idle_timeout_close", "target": "cdn.alpinelinux.org:443", "idle_timeout": 5.0, "duration_s": 5.002, "bytes_client_to_upstream": 0, "bytes_upstream_to_client": 0, "ts": "2026-12-31T22:48:13.893947+08:00"}
+== V2b-proxy.log ==
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:48:14.181341+08:00"}
+{"event": "normal_eof", "target": "cdn.alpinelinux.org:443", "idle_timeout": 5.0, "duration_s": 23.01, "bytes_client_to_upstream": 818, "bytes_upstream_to_client": 2525114, "ts": "2026-12-31T22:48:37.192518+08:00"}
+== V2c-proxy.log ==
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:48:42.285401+08:00"}
+{"event": "relay_error", "target": "cdn.alpinelinux.org:443", "idle_timeout": 30.0, "duration_s": 0.501, "bytes_client_to_upstream": 0, "bytes_upstream_to_client": 0, "error": {"dir": "client_to_upstream", "error": "ConnectionResetError(104, 'Connection reset by peer')"}, "ts": "2026-12-31T22:48:42.789400+08:00"}
+== V3-proxy.log ==
+{"method": "GET", "target": "http://example.com/", "host": "example.com", "port": 80, "decision": "deny_not_allowlisted", "status": 403, "ts": "2026-12-31T22:48:43.082542+08:00"}
+{"method": "CONNECT", "target": "example.com:443", "host": "example.com", "port": 443, "decision": "deny_not_allowlisted", "status": 403, "ts": "2026-12-31T22:48:43.081702+08:00"}
+== V7 (WSL part) done ==
+
+-- Windows netstat check (this time recorded into evidence) --
+ts=2026-12-31T22:49:09.661713+08:00
+  TCP    127.0.0.1:18080        0.0.0.0:0              LISTENING       15100
+
+-- Windows netstat final (after wslrelay lingering cleared) --
+ts=2026-12-31T22:49:48.784698+08:00
+result=no_18080_18081_18082_listener_on_windows (earlier 3s after stop: wslrelay 15100 briefly held 127.0.0.1:18080; cleared; curl via 127.0.0.1:18080 failed rc=7)
