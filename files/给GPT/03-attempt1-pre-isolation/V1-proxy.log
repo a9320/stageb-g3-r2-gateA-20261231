@@ -1,0 +1,5 @@
+{"ts": "2026-12-31T22:40:10.543025+08:00", "event": "proxy_start", "port": 18080, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 600.0}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:40:23.702953+08:00"}
+{"event": "normal_eof", "target": "cdn.alpinelinux.org:443", "idle_timeout": 600.0, "duration_s": 39.527, "bytes_client_to_upstream": 818, "bytes_upstream_to_client": 2525674, "ts": "2026-12-31T22:41:03.237465+08:00"}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:41:27.143450+08:00"}
+{"event": "normal_eof", "target": "cdn.alpinelinux.org:443", "idle_timeout": 600.0, "duration_s": 87.545, "bytes_client_to_upstream": 818, "bytes_upstream_to_client": 2525674, "ts": "2026-12-31T22:42:54.695280+08:00"}
