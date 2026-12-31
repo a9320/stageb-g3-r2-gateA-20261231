@@ -1,0 +1,6 @@
+== Gate A V6: change scope (diff vs g2 proxy) ==
+2026-12-31T22:45:00+08:00
+diff_file=V6-diff.txt sha256=8efaa116a866b6854be1a65d81cd93889911e92081581aa38233f298287a0f1d
+hunk_count=1
+body_equal_draft=no
+== V6 done ==
