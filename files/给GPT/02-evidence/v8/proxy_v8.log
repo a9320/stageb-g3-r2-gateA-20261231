@@ -1,0 +1,2 @@
+{"ts": "2026-12-31T22:48:43.583881+08:00", "event": "proxy_start", "port": 18081, "allow": ["cdn.alpinelinux.org"], "idle_timeout": 30.0}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:48:43.672674+08:00"}
