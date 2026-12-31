@@ -1,0 +1,22 @@
+== Gate A INCIDENT (disclosed): WSL distro restarted between Gate 0 and Gate A; isolation re-applied; full V0-V8 rerun ==
+ts=2026-12-31T22:46:18.513847+08:00
+
+[what]
+- WSL distro `bench-pilot-disposable` booted anew at 2026-12-31 22:39:57 (who -b: '2026-12-31 22:39'; /proc/1 mtime 22:39:57).
+- Cause: WSL keepalive `sleep 14400` (pid 395) started 18:26:02 expired at 22:26:02; distro stopped while idle; Gate A's first WSL command (V0 deploy, 22:39:59) booted the distro again.
+- Consequence: G1 isolation (ip rule priority 100 / table 100 / main no-default) was absent after reboot (WSL re-init restored main default route).
+
+[deviation]
+- ZCode did NOT run the taskbook §2.2 distro-startup sequence (sha check -> g1c_apply_isolation.sh -> 6-item verify) at Gate A start.
+- First pass of V0-V6 + V8 ran with isolation absent (evidence preserved in `../proxy-v11-attempt1-pre-isolation/`, not overwritten).
+- Detection: V5 first-run direct-bypass test returned HTTP 200 (expected fail) and `ip rule` lacked priority 100 / table 100 missing -> V5 FAIL (see attempt1 dir `V5-listen-bypass.txt`).
+
+[remediation]
+- Stopped main proxy (pid 456); archived `proxy-v11` -> `proxy-v11-attempt1-pre-isolation`; created fresh `proxy-v11/`.
+- Ran §2.2 startup sequence at 22:46:07: script SHA verify (isolation 63eac81f... MATCH; g3 proxy de4e6357... MATCH; g2 proxy abfaea7a... / g1 proxy 3b9982ed... unchanged) -> g1c_apply_isolation.sh apply_rc=0 (GW=172.18.16.1 DEV=eth0) -> 6-item verify PASS (rule 100 fwmark 0x1->table 100; main no default; table 100 default via 172.18.16.1; IPv6 fe80::/64 only; rp_filter 0/0) | evidence: `00-startup-isolation-check.txt`.
+- Docker state after reboot confirmed: is-active inactive x3; is-enabled masked x3; drop-in dir absent (Gate 0 state persisted).
+- Full V0-V8 re-run under isolation into fresh `proxy-v11/` (this dir).
+
+[disclosure]
+- attempt1 evidence (pre-isolation window) retained verbatim in `../proxy-v11-attempt1-pre-isolation/`; its V5 result (direct bypass HTTP 200) is a true observation of the missing-isolation window.
+- No other state changed by the incident: no docker started, no other host config touched; distro restart also killed keepalive pid 395.
