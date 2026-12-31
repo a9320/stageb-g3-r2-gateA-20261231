@@ -1,0 +1,10 @@
+== Gate A V1: >60s single-direction HTTPS download via main proxy ==
+2026-12-31T22:41:02+08:00
+url=https://cdn.alpinelinux.org/v3.25/community/x86_64/APKINDEX.tar.gz
+curl_rc=0
+curl_metrics: http=200 size=2513528 time=39.216231 speed=64094
+content_length_header=2513528
+downloaded_bytes=2513528
+size_eq_content_length=yes
+/mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-prep/gateA_v1.sh: line 23: 0
+0: syntax error in expression (error token is "0")
