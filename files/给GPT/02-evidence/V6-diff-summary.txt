@@ -1,0 +1,23 @@
+== Gate A V6: change scope (diff vs g2 proxy) — normalized (CR stripped) ==
+2026-12-31T22:49:09+08:00
+note: raw 'diff -u' shows 1 hunk because deployed g3 file has CRLF line endings (written on Windows) while g2 file has LF; semantic diff uses --strip-trailing-cr
+crlf_check: g2_crlf_lines=0 g3_crlf_lines=227
+stripcr_diff_file=V6-diff-stripcr.txt sha256=8e68fe01663e18ca5ae3478f47181be1b067dde39888fa2fed918710169f2a12
+hunk_count=6
+normalized_body_equal_draft=no
+-- hunk headers --
+@@ -1,14 +1,22 @@
+@@ -38,6 +46,7 @@
+@@ -73,6 +82,7 @@
+@@ -92,6 +102,7 @@
+@@ -114,20 +125,80 @@
+@@ -140,12 +211,16 @@
+== V6 done ==
+
+-- clarification --
+normalized diff (g2 -> g3 v1.1.3) = 6 hunks, content = intended change set only:
+  1) docstring+imports  2) Handler.idle_timeout  3) _handle_connect._cur_target
+  4) _handle_http._cur_target  5) _relay rewrite (idle-timeout + conn-end logs)  6) argparse/--idle-timeout/proxy_start log
+note: the package draft file g3_allowlist_proxy_v113.diff.txt is the INCREMENTAL v1.1.2->v1.1.3 diff (3 hunks), not the full g2->v1.1.3 diff;
+      full g2->v1.1.3 semantic diff = this V6-diff-stripcr.txt (sha256 8e68fe01...)
+V6 verdict: PASS (all changes are the expected, GPT-reviewed v1.1.x change set; no other change)
