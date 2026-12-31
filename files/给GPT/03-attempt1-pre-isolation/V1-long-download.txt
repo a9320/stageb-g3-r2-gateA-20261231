@@ -1,0 +1,28 @@
+== Gate A V1: >60s single-direction HTTPS download via main proxy (attempt2, --limit-rate 25k) ==
+2026-12-31T22:42:54+08:00
+url=https://cdn.alpinelinux.org/v3.25/community/x86_64/APKINDEX.tar.gz
+curl_rc=0
+curl_metrics: http=200 size=2513528 time=87.233781 speed=28813
+content_length_header=2513528
+downloaded_bytes=2513528
+size_eq_content_length=yes
+connects_before=1 connects_after=2 new_connects=1
+time_total=87.233781 time_total_gt_60=yes
+-- headers --
+HTTP/1.1 200 OK
+Content-Length: 0
+Connection: close
+
+HTTP/2 200 
+content-security-policy: script-src 'self'
+content-type: application/octet-stream
+etag: "6b35d9db-265a78"
+last-modified: Thu, 31 Dec 2026 04:28:11 GMT
+referrer-policy: origin-when-cross-origin
+server: nginx/1.27.5
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+-- proxy log tail --
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:40:23.702953+08:00"}
+{"event": "normal_eof", "target": "cdn.alpinelinux.org:443", "idle_timeout": 600.0, "duration_s": 39.527, "bytes_client_to_upstream": 818, "bytes_upstream_to_client": 2525674, "ts": "2026-12-31T22:41:03.237465+08:00"}
+{"method": "CONNECT", "target": "cdn.alpinelinux.org:443", "host": "cdn.alpinelinux.org", "port": 443, "decision": "allowed", "status": 200, "ts": "2026-12-31T22:41:27.143450+08:00"}
+== V1 done ==
